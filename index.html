@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Registration Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M4 5.5h16v13H4zM8 9h8M8 12h8M8 15h5"/>
+        </svg>
+      </div>
+      Exam Registration Portal
+    </div>
+    <div class="top-actions">
+      <span>Help Center</span>
+      <div class="avatar">SA</div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-heading">
+      <div>
+        <h1>Exam Application</h1>
+        <p>Complete all required information before submitting.</p>
+      </div>
+      <div class="status-pill" id="statusPill">Draft saved</div>
+    </div>
+
+    <div class="layout">
+      <nav class="stepper" aria-label="Application steps">
+        <div class="step active" data-step="0"><span class="step-number">1</span><span class="step-label">Personal Details</span></div>
+        <div class="step" data-step="1"><span class="step-number">2</span><span class="step-label">Academic Details</span></div>
+        <div class="step" data-step="2"><span class="step-number">3</span><span class="step-label">Exam Preferences</span></div>
+        <div class="step" data-step="3"><span class="step-number">4</span><span class="step-label">Review & Submit</span></div>
+      </nav>
+
+      <form class="card" id="examForm">
+        <div class="card-header">
+          <div>
+            <h2 id="sectionTitle">Personal Details</h2>
+            <p id="sectionSubtitle">Tell us about the applicant.</p>
+          </div>
+          <div class="required-note"><span>*</span> Required fields</div>
+        </div>
+
+        <section class="form-section active" data-section="0">
+          <div class="grid">
+            <div class="field">
+              <label for="firstName">First name <span class="req">*</span></label>
+              <input id="firstName" name="firstName" required placeholder="Enter first name">
+            </div>
+            <div class="field">
+              <label for="lastName">Last name <span class="req">*</span></label>
+              <input id="lastName" name="lastName" required placeholder="Enter last name">
+            </div>
+            <div class="field">
+              <label for="dob">Date of birth <span class="req">*</span></label>
+              <input id="dob" name="dob" type="date" required>
+            </div>
+            <div class="field">
+              <label for="gender">Gender <span class="req">*</span></label>
+              <select id="gender" name="gender" required>
+                <option value="">Select gender</option>
+                <option>Female</option>
+                <option>Male</option>
+                <option>Non-binary</option>
+                <option>Prefer not to say</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="email">Email address <span class="req">*</span></label>
+              <input id="email" name="email" type="email" required placeholder="name@example.com">
+            </div>
+            <div class="field">
+              <label for="phone">Phone number <span class="req">*</span></label>
+              <input id="phone" name="phone" type="tel" required pattern="[0-9+\-\s]{7,15}" placeholder="+91 98765 43210">
+            </div>
+            <div class="field full">
+              <label for="address">Permanent address <span class="req">*</span></label>
+              <textarea id="address" name="address" required placeholder="House number, street, area"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="form-section" data-section="1">
+          <div class="grid">
+            <div class="field">
+              <label for="qualification">Highest qualification <span class="req">*</span></label>
+              <select id="qualification" name="qualification" required>
+                <option value="">Select qualification</option>
+                <option>High School</option>
+                <option>Diploma</option>
+                <option>Undergraduate</option>
+                <option>Postgraduate</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="institution">Institution name <span class="req">*</span></label>
+              <input id="institution" name="institution" required placeholder="Enter institution name">
+            </div>
+            <div class="field">
+              <label for="year">Year of passing <span class="req">*</span></label>
+              <input id="year" name="year" type="number" min="1950" max="2030" required placeholder="2026">
+            </div>
+            <div class="field">
+              <label for="percentage">Percentage / CGPA <span class="req">*</span></label>
+              <input id="percentage" name="percentage" required placeholder="e.g. 82% or 8.5 CGPA">
+            </div>
+            <div class="field full">
+              <label for="certificate">Upload qualification certificate <span class="req">*</span></label>
+              <label class="upload-box" for="certificate">
+                <input id="certificate" name="certificate" type="file" accept=".pdf,.jpg,.jpeg,.png" required>
+                <div class="upload-copy"><strong id="uploadTitle">Choose a file</strong><span id="uploadHint">PDF, JPG or PNG (maximum 5 MB)</span></div>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section class="form-section" data-section="2">
+          <div class="grid">
+            <div class="field">
+              <label for="examName">Exam name <span class="req">*</span></label>
+              <select id="examName" name="examName" required>
+                <option value="">Select exam</option>
+                <option>Graduate Aptitude Test</option>
+                <option>Common Entrance Examination</option>
+                <option>Scholarship Assessment</option>
+                <option>Professional Certification</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="examCenter">Preferred exam center <span class="req">*</span></label>
+              <select id="examCenter" name="examCenter" required>
+                <option value="">Select center</option>
+                <option>New Delhi</option>
+                <option>Lucknow</option>
+                <option>Hyderabad</option>
+                <option>Bengaluru</option>
+                <option>Mumbai</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="examDate">Preferred date <span class="req">*</span></label>
+              <input id="examDate" name="examDate" type="date" required>
+            </div>
+            <div class="field">
+              <label for="language">Exam language <span class="req">*</span></label>
+              <select id="language" name="language" required>
+                <option value="">Select language</option>
+                <option>English</option>
+                <option>Hindi</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="accommodation">Special accommodation (optional)</label>
+              <textarea id="accommodation" name="accommodation" placeholder="Describe any assistance you require"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="form-section" data-section="3">
+          <div class="review-card" id="reviewCard"></div>
+        </section>
+
+        <footer class="card-footer">
+          <button type="button" id="backBtn" disabled>Back</button>
+          <div class="footer-right">
+            <button type="button" id="saveBtn">Save Draft</button>
+            <button type="button" class="primary" id="nextBtn">Save & Continue</button>
+          </div>
+        </footer>
+      </form>
+    </div>
+  </main>
+  <div class="toast" id="toast">Draft saved successfully</div>
+
+  <script>
+    const form = document.getElementById("examForm");
+    const sections = [...document.querySelectorAll(".form-section")];
+    const steps = [...document.querySelectorAll(".step")];
+    const backBtn = document.getElementById("backBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const saveBtn = document.getElementById("saveBtn");
+    const toast = document.getElementById("toast");
+    let currentStep = 0;
+
+    const headings = [
+      ["Personal Details", "Tell us about the applicant."],
+      ["Academic Details", "Provide your latest education information."],
+      ["Exam Preferences", "Choose your preferred exam options."],
+      ["Review & Submit", "Verify all information before submission."]
+    ];
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function showStep(index) {
+      currentStep = index;
+      sections.forEach((section, i) => section.classList.toggle("active", i === index));
+      steps.forEach((step, i) => {
+        step.classList.toggle("active", i === index);
+        step.classList.toggle("complete", i < index);
+      });
+      document.getElementById("sectionTitle").textContent = headings[index][0];
+      document.getElementById("sectionSubtitle").textContent = headings[index][1];
+      backBtn.disabled = index === 0;
+      nextBtn.textContent = index === 3 ? "Submit Application" : "Save & Continue";
+      if (index === 3) populateReview();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function validateSection() {
+      const section = sections[currentStep];
+      const requiredFields = [...section.querySelectorAll("[required]")];
+      let valid = true;
+      requiredFields.forEach(field => {
+        field.classList.remove("invalid");
+        if (!field.checkValidity()) {
+          field.classList.add("invalid");
+          valid = false;
+        }
+      });
+      if (!valid) {
+        const firstInvalid = requiredFields.find(field => !field.checkValidity());
+        if (firstInvalid) firstInvalid.focus();
+        showToast("Please complete the required fields");
+      }
+      return valid;
+    }
+
+    function populateReview() {
+      const values = new FormData(form);
+      const rows = [
+        ["Applicant", `${values.get("firstName") || "-"} ${values.get("lastName") || "-"}`],
+        ["Email", values.get("email") || "-"],
+        ["Phone", values.get("phone") || "-"],
+        ["Qualification", values.get("qualification") || "-"],
+        ["Institution", values.get("institution") || "-"],
+        ["Exam", values.get("examName") || "-"],
+        ["Exam Center", values.get("examCenter") || "-"],
+        ["Preferred Date", values.get("examDate") || "-"],
+        ["Language", values.get("language") || "-"]
+      ];
+      document.getElementById("reviewCard").innerHTML = rows.map(([label, value]) =>
+        `<div class="review-row"><span>${label}</span><span>${value}</span></div>`
+      ).join("");
+    }
+
+    steps.forEach(step => {
+      step.addEventListener("click", () => showStep(Number(step.dataset.step)));
+    });
+
+    backBtn.addEventListener("click", () => showStep(Math.max(0, currentStep - 1)));
+
+    nextBtn.addEventListener("click", () => {
+      if (!validateSection()) return;
+      if (currentStep < 3) {
+        showStep(currentStep + 1);
+        showToast("Section saved");
+      } else {
+        document.getElementById("statusPill").textContent = "Submitted";
+        document.getElementById("statusPill").style.color = "#fff";
+        document.getElementById("statusPill").style.background = "#2d9b78";
+        showToast("Application submitted successfully");
+        nextBtn.textContent = "Submitted";
+        nextBtn.disabled = true;
+      }
+    });
+
+    saveBtn.addEventListener("click", () => {
+      const data = {};
+      new FormData(form).forEach((value, key) => {
+        if (typeof value === "string") data[key] = value;
+      });
+      localStorage.setItem("examApplicationDraft", JSON.stringify(data));
+      document.getElementById("statusPill").textContent = "Draft saved";
+      showToast("Draft saved successfully");
+    });
+
+    document.getElementById("certificate").addEventListener("change", event => {
+      const file = event.target.files[0];
+      if (!file) return;
+      document.getElementById("uploadTitle").textContent = file.name;
+      document.getElementById("uploadHint").textContent = `${(file.size / 1024).toFixed(0)} KB`;
+    });
+
+    const today = new Date();
+    const todayString = today.toISOString().split("T")[0];
+    document.getElementById("examDate").min = todayString;
+
+    const saved = JSON.parse(localStorage.getItem("examApplicationDraft") || "{}");
+    Object.entries(saved).forEach(([key, value]) => {
+      const field = form.elements[key];
+      if (field) field.value = value;
+    });
+  </script>
+</body>
+</html>
